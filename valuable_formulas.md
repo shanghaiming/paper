@@ -254,7 +254,7 @@
 ### 书内原式系统挖掘（清点 1,599 条 → 实测 56 条；2026-12-05）
 
 - **清点口径**：先把书库 40 多份 master 里的公式逐条清点成 1,599 条 ID，日线 OHLCV 可算的 879 条，逐条初筛剩 158 条候选（ID 与公式已逐条程序核对）。下面是实测有结果的 54 条（12-05 用户删了 LT 和 RF / RD / TMAX / MK 共 5 条，见第四节）；其余 102 条没算，原因逐条记在第四节末尾的“未做清单”。
-- **代码**（都在 `quant_trade-main/scripts/research_loop/`）：检验台 `land_harness.py`（一次全池流式同时跑三类尺子）+ 个股算子 `land_mine1.py`、`land_mine2.py`（23 个算子，全池 210 秒，内存峰值 780MB）+ 路径类 `land_mine_path.py`（7 秒）+ 组合层 `land_mine_port.py`、`land_mine_ec50.py`、`land_mine_dmg.py` + 大盘层 `land_mine_mkt.py`（16 秒）。K 线对照图：`land_plot_mine.py`（板 4）。
+- **代码**（都在 `quant_trade-main/scripts/research_loop/`）：检验台 `land_harness.py`（一次全池流式同时跑三类尺子）+ 个股算子 `land_mine1.py`、`land_mine2.py`（23 个算子，全池 210 秒，内存峰值 780MB）+ 路径类 `land_mine_path.py`（7 秒）+ 组合层 `land_mine_port.py`、`land_mine_ec50.py`、`land_mine_dmg.py` + 大盘层 `land_mine_mkt.py`（16 秒）。K 线对照图：`land_plot_mine.py`（板 4）；12-06 起全部板加了贯穿线——K 线 W10 高低点（蓝 / 紫虚线，和读图线 `pa_push.win_pivots` 同一份代码）贯穿 K 线和所有因子面板，各因子窗内最高 / 最低点（|z| ≥ 2.5）画灰点线。
 - **ΔIR 的含义**：把候选并入核心 5 因子（Amihud、−日内 20、−MAX60、−HHI20、−量价相关）后，合成因子的年化 IR 从基准 +2.14 变成多少。大于 0 才算新的正交维度；小于 0 说明它只是核心里已有东西的换皮。
 
 #### DM2　损伤积分 / 回撤面积：近 120 棒离一年高点的平均回撤深度　——有价值（新的正交维度，ΔIR +0.26 / +0.27，两半都在）
